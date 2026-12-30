@@ -38,6 +38,7 @@ const commands = {
   },
 
   async cancel([id]) {
+    if (!/^\d+$/.test(id ?? '')) throw new Error(`Bad booking id: ${id}`);
     const bookings = await load(file);
     const booking = bookings.cancel(Number(id));
     await save(file, bookings);

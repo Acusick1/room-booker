@@ -26,4 +26,18 @@ describe('cli', () => {
     assert.equal(result.stdout, 'Cancelled #1\n');
     assert.equal(run('day', '2027-01-11').stdout, 'Nothing booked.\n');
   });
+
+  it('says when there is no booking with that id', () => {
+    run('book', 'fern', '2027-01-11', '10:00', '11:00', 'Sam Okafor');
+    const result = run('cancel', '7');
+    assert.equal(result.status, 1);
+    assert.equal(result.stderr, 'No booking #7\n');
+    assert.match(run('day', '2027-01-11').stdout, /Sam Okafor/);
+  });
+
+  it('rejects an id that is not a number', () => {
+    const result = run('cancel', 'fern');
+    assert.equal(result.status, 1);
+    assert.equal(result.stderr, 'Bad booking id: fern\n');
+  });
 });
