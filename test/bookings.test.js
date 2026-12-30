@@ -62,4 +62,8 @@ describe('Bookings', () => {
       ['2027-01-11 09:00', '2027-01-11 16:00', '2027-01-13 14:00', '2027-01-17 09:00'],
     );
   });
+
+  it('refuses a week for a room that does not exist', () => {
+    assert.throws(() => new Bookings().forWeek('attic', '2027-01-11'), /No such room: attic/);
+  });
 });

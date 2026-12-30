@@ -49,6 +49,7 @@ export class Bookings {
 
   /** One room's bookings from Monday to Sunday, in date then time order. */
   forWeek(roomId, monday) {
+    findRoom(roomId);
     const sunday = addDays(monday, 6);
     return this.items
       .filter((b) => b.room === roomId && b.date >= monday && b.date <= sunday)
