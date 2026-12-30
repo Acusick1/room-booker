@@ -66,4 +66,8 @@ describe('Bookings', () => {
   it('refuses a week for a room that does not exist', () => {
     assert.throws(() => new Bookings().forWeek('attic', '2027-01-11'), /No such room: attic/);
   });
+
+  it('refuses a week that does not start on a Monday', () => {
+    assert.throws(() => new Bookings().forWeek('fern', '2027-01-13'), /2027-01-13 is not a Monday/);
+  });
 });

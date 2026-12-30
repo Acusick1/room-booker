@@ -1,5 +1,5 @@
 import { ROOMS, findRoom } from './rooms.js';
-import { addDays, checkDate, checkSlot, overlaps, toMinutes } from './time.js';
+import { addDays, checkDate, checkMonday, checkSlot, overlaps, toMinutes } from './time.js';
 
 export class Bookings {
   constructor(existing = []) {
@@ -50,6 +50,7 @@ export class Bookings {
   /** One room's bookings from Monday to Sunday, in date then time order. */
   forWeek(roomId, monday) {
     findRoom(roomId);
+    checkMonday(monday);
     const sunday = addDays(monday, 6);
     return this.items
       .filter((b) => b.room === roomId && b.date >= monday && b.date <= sunday)

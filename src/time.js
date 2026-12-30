@@ -36,3 +36,8 @@ export function addDays(date, days) {
   day.setUTCDate(day.getUTCDate() + days);
   return day.toISOString().slice(0, 10);
 }
+
+export function checkMonday(date) {
+  if (new Date(`${date}T00:00:00Z`).getUTCDay() !== 1) throw new Error(`${date} is not a Monday`);
+  return date;
+}
