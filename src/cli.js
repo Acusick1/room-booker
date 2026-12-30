@@ -4,6 +4,7 @@ import { load, save } from './store.js';
 const USAGE = `usage:
   rooms
   day <date>
+  week <room> <monday>
   free <date> <start> <end> [seats]
   book <room> <date> <start> <end> <who>`;
 
@@ -21,6 +22,18 @@ const commands = {
     if (found.length === 0) console.log('Nothing booked.');
     for (const b of found) {
       console.log(`#${b.id}  ${b.room.padEnd(8)} ${b.start}-${b.end}  ${b.who}`);
+    }
+  },
+
+  async week([room, monday]) {
+    let day;
+    for (const b of (await load(file)).forWeek(room, monday)) {
+      if (b.date !== day) {
+        day = b.date;
+        const weekday = new Date(`${day}T00:00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' });
+        console.log(`${weekday} ${day}`);
+      }
+      console.log(`  #${b.id}  ${b.start}-${b.end}  ${b.who}`);
     }
   },
 
