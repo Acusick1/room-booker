@@ -1,5 +1,6 @@
 import { ROOMS } from './rooms.js';
 import { load, save } from './store.js';
+import { weekday } from './time.js';
 
 const USAGE = `usage:
   rooms
@@ -28,12 +29,11 @@ const commands = {
   async week([room, monday]) {
     const found = (await load(file)).forWeek(room, monday);
     if (found.length === 0) console.log(`Nothing booked for ${room} that week.`);
-    let day;
+    let heading;
     for (const b of found) {
-      if (b.date !== day) {
-        day = b.date;
-        const weekday = new Date(`${day}T00:00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' });
-        console.log(`${weekday} ${day}`);
+      if (b.date !== heading) {
+        heading = b.date;
+        console.log(`${weekday(heading)} ${heading}`);
       }
       console.log(`  #${b.id}  ${b.start}-${b.end}  ${b.who}`);
     }
