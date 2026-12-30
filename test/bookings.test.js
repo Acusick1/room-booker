@@ -74,4 +74,9 @@ describe('Bookings', () => {
   it('refuses a week starting on a date that is not a date', () => {
     assert.throws(() => new Bookings().forWeek('fern', 'monday'), /Bad date: monday/);
   });
+
+  it('refuses a week starting on a day that does not exist', () => {
+    // 2027-02-29 would roll over to Monday 1 March.
+    assert.throws(() => new Bookings().forWeek('fern', '2027-02-29'), /Bad date: 2027-02-29/);
+  });
 });
