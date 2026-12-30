@@ -54,4 +54,11 @@ describe('Bookings', () => {
     bookings.cancel(booking.id);
     assert.ok(bookings.book(slot('10:00', '11:00', { who: 'Ana Silva' })));
   });
+
+  it('refuses to cancel a booking that does not exist', () => {
+    const bookings = new Bookings();
+    bookings.book(slot('10:00', '11:00'));
+    assert.throws(() => bookings.cancel(99), /No booking #99/);
+    assert.equal(bookings.forDay('2027-01-11').length, 1);
+  });
 });

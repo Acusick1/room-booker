@@ -34,6 +34,7 @@ export class Bookings {
 
   cancel(id) {
     const index = this.items.findIndex((b) => b.id === id);
+    if (index === -1) throw new Error(`No booking #${id}`);
     const [booking] = this.items.splice(index, 1);
     return booking;
   }
