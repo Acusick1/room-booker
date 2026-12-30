@@ -26,8 +26,10 @@ const commands = {
   },
 
   async week([room, monday]) {
+    const found = (await load(file)).forWeek(room, monday);
+    if (found.length === 0) console.log(`Nothing booked for ${room} that week.`);
     let day;
-    for (const b of (await load(file)).forWeek(room, monday)) {
+    for (const b of found) {
       if (b.date !== day) {
         day = b.date;
         const weekday = new Date(`${day}T00:00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' });

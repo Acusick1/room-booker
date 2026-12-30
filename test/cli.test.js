@@ -37,4 +37,14 @@ describe('week', () => {
       ].join('\n'),
     );
   });
+
+  it('says so when the room has nothing booked that week', () => {
+    book('fern', '2027-01-18', '09:00', '10:00', 'Ana Silva');
+    book('rowan', '2027-01-12', '09:00', '10:00', 'Kim Wu');
+
+    const result = run('week', 'fern', '2027-01-11');
+
+    assert.equal(result.status, 0);
+    assert.equal(result.stdout, 'Nothing booked for fern that week.\n');
+  });
 });
