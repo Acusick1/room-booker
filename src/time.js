@@ -29,3 +29,10 @@ export function checkSlot(start, end) {
 export function overlaps(a, b) {
   return a.from < b.to && b.from < a.to;
 }
+
+/** The date `days` after an ISO date, as an ISO date. */
+export function addDays(date, days) {
+  const day = new Date(`${date}T00:00:00Z`);
+  day.setUTCDate(day.getUTCDate() + days);
+  return day.toISOString().slice(0, 10);
+}
