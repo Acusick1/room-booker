@@ -70,4 +70,8 @@ describe('Bookings', () => {
   it('refuses a week that does not start on a Monday', () => {
     assert.throws(() => new Bookings().forWeek('fern', '2027-01-13'), /2027-01-13 is not a Monday/);
   });
+
+  it('refuses a week starting on a date that is not a date', () => {
+    assert.throws(() => new Bookings().forWeek('fern', 'monday'), /Bad date: monday/);
+  });
 });
