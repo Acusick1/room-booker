@@ -32,6 +32,12 @@ export class Bookings {
     return booking;
   }
 
+  cancel(id) {
+    const index = this.items.findIndex((b) => b.id === id);
+    const [booking] = this.items.splice(index, 1);
+    return booking;
+  }
+
   /** Rooms with nothing booked in the slot, smallest first. */
   freeRooms(date, start, end, seats = 1) {
     checkDate(date);

@@ -47,4 +47,11 @@ describe('Bookings', () => {
     bookings.book(slot('09:00', '10:00'));
     assert.deepEqual(bookings.forDay('2027-01-11').map((b) => b.start), ['09:00', '14:00']);
   });
+
+  it('frees the slot when a booking is cancelled', () => {
+    const bookings = new Bookings();
+    const booking = bookings.book(slot('10:00', '11:00'));
+    bookings.cancel(booking.id);
+    assert.ok(bookings.book(slot('10:00', '11:00', { who: 'Ana Silva' })));
+  });
 });
