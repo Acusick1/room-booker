@@ -5,7 +5,8 @@ const USAGE = `usage:
   rooms
   day <date>
   free <date> <start> <end> [seats]
-  book <room> <date> <start> <end> <who>`;
+  book <room> <date> <start> <end> <who>
+  cancel <id>`;
 
 const file = process.env.BOOKINGS_FILE ?? 'bookings.json';
 
@@ -34,6 +35,14 @@ const commands = {
     const booking = bookings.book({ room, date, start, end, who });
     await save(file, bookings);
     console.log(`Booked #${booking.id}`);
+  },
+
+  async cancel([id]) {
+    if (!/^\d+$/.test(id ?? '')) throw new Error(`Bad booking id: ${id}`);
+    const bookings = await load(file);
+    const booking = bookings.cancel(Number(id));
+    await save(file, bookings);
+    console.log(`Cancelled #${booking.id}`);
   },
 };
 
