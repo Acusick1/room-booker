@@ -8,6 +8,7 @@ at the same time.
     node src/cli.js rooms
     node src/cli.js book fern 2027-01-11 10:00 11:00 "Sam Okafor"
     node src/cli.js day 2027-01-11
+    node src/cli.js week fern 2027-01-11
     node src/cli.js free 2027-01-11 14:00 15:00 6
 
 Bookings are saved to `bookings.json` in the current folder. Set `BOOKINGS_FILE`

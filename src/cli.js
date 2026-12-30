@@ -1,9 +1,11 @@
 import { ROOMS } from './rooms.js';
 import { load, save } from './store.js';
+import { weekday } from './time.js';
 
 const USAGE = `usage:
   rooms
   day <date>
+  week <room> <monday>
   free <date> <start> <end> [seats]
   book <room> <date> <start> <end> <who>`;
 
@@ -21,6 +23,19 @@ const commands = {
     if (found.length === 0) console.log('Nothing booked.');
     for (const b of found) {
       console.log(`#${b.id}  ${b.room.padEnd(8)} ${b.start}-${b.end}  ${b.who}`);
+    }
+  },
+
+  async week([room, monday]) {
+    const found = (await load(file)).forWeek(room, monday);
+    if (found.length === 0) console.log(`Nothing booked for ${room} that week.`);
+    let heading;
+    for (const b of found) {
+      if (b.date !== heading) {
+        heading = b.date;
+        console.log(`${weekday(heading)} ${heading}`);
+      }
+      console.log(`  #${b.id}  ${b.start}-${b.end}  ${b.who}`);
     }
   },
 

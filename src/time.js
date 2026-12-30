@@ -12,7 +12,7 @@ export function toMinutes(text) {
 }
 
 export function checkDate(text) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(text ?? '') || Number.isNaN(Date.parse(text))) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text ?? '') || !toDate(text)) {
     throw new Error(`Bad date: ${text}`);
   }
   return text;
@@ -28,4 +28,27 @@ export function checkSlot(start, end) {
 
 export function overlaps(a, b) {
   return a.from < b.to && b.from < a.to;
+}
+
+/** An ISO date as midnight UTC, or undefined if no such day exists (e.g. 2027-02-29). */
+function toDate(text) {
+  const day = new Date(`${text}T00:00:00Z`);
+  return !Number.isNaN(day.getTime()) && day.toISOString().slice(0, 10) === text ? day : undefined;
+}
+
+/** The date `days` after an ISO date, as an ISO date. */
+export function addDays(date, days) {
+  const day = toDate(date);
+  day.setUTCDate(day.getUTCDate() + days);
+  return day.toISOString().slice(0, 10);
+}
+
+/** Short weekday name of an ISO date, e.g. "Mon". */
+export function weekday(date) {
+  return toDate(date).toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' });
+}
+
+export function checkMonday(date) {
+  if (toDate(date).getUTCDay() !== 1) throw new Error(`${date} is not a Monday`);
+  return date;
 }

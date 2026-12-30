@@ -1,5 +1,5 @@
 import { ROOMS, findRoom } from './rooms.js';
-import { checkDate, checkSlot, overlaps, toMinutes } from './time.js';
+import { addDays, checkDate, checkMonday, checkSlot, overlaps, toMinutes } from './time.js';
 
 export class Bookings {
   constructor(existing = []) {
@@ -45,5 +45,15 @@ export class Bookings {
     return this.items
       .filter((b) => b.date === date)
       .sort((a, b) => a.room.localeCompare(b.room) || a.start.localeCompare(b.start));
+  }
+
+  /** One room's bookings from Monday to Sunday, in date then time order. */
+  forWeek(roomId, monday) {
+    findRoom(roomId);
+    checkMonday(checkDate(monday));
+    const sunday = addDays(monday, 6);
+    return this.items
+      .filter((b) => b.room === roomId && b.date >= monday && b.date <= sunday)
+      .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
   }
 }
