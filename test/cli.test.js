@@ -1,7 +1,7 @@
 import { describe, it, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -39,5 +39,20 @@ describe('cli', () => {
     const result = run('cancel', 'fern');
     assert.equal(result.status, 1);
     assert.equal(result.stderr, 'Bad booking id: fern\n');
+  });
+
+  it('never reuses the id of a cancelled booking', () => {
+    run('book', 'fern', '2027-01-11', '10:00', '11:00', 'Sam Okafor');
+    run('book', 'juniper', '2027-01-11', '10:00', '11:00', 'Ana Silva');
+    run('cancel', '2');
+    assert.equal(run('book', 'rowan', '2027-01-12', '09:00', '10:00', 'Lee Chen').stdout, 'Booked #3\n');
+    assert.equal(run('cancel', '2').stderr, 'No booking #2\n');
+  });
+
+  it('reads a bookings file saved before cancelling existed', () => {
+    const old = { id: 4, room: 'fern', date: '2027-01-11', start: '10:00', end: '11:00', who: 'Sam Okafor' };
+    writeFileSync(file, JSON.stringify([old]));
+    assert.match(run('day', '2027-01-11').stdout, /#4 .*Sam Okafor/);
+    assert.equal(run('book', 'fern', '2027-01-11', '11:00', '12:00', 'Ana Silva').stdout, 'Booked #5\n');
   });
 });

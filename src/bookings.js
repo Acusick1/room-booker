@@ -2,9 +2,10 @@ import { ROOMS, findRoom } from './rooms.js';
 import { checkDate, checkSlot, overlaps, toMinutes } from './time.js';
 
 export class Bookings {
-  constructor(existing = []) {
+  /** `nextId` lets ids of cancelled bookings stay retired across saves. */
+  constructor(existing = [], nextId = 1) {
     this.items = [...existing];
-    this.nextId = this.items.reduce((max, b) => Math.max(max, b.id), 0) + 1;
+    this.nextId = Math.max(nextId, this.items.reduce((max, b) => Math.max(max, b.id), 0) + 1);
   }
 
   clashes(roomId, date, slot) {
